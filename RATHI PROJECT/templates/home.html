@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Progress Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Reset default styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            line-height: 1.6;
+            color: #0b121b;
+            background: url(/static/raindrop.jpg);
+
+            overflow-x: hidden;
+        }
+
+       header {
+    background-color: #133758;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+header h1 {
+    margin-bottom: 1rem;
+}
+
+nav ul {
+    list-style: none;
+    display:flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #3498db;
+}
+
+    
+        /* Slider Styles */
+        .slider {
+            position: relative;
+            width: 95%;
+            max-width: 1400px;
+            height: 500px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            margin: 3rem auto;
+        }
+
+        .slides {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out, transform 1.5s ease-in-out;
+            background-position: center;
+            background-size: cover;
+            border-radius: 25px;
+            transform: scale(1.1);
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+            transform: scale(1);
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            color: #fff;
+            background: linear-gradient(90deg, rgba(42, 27, 61, 0.7), rgba(30, 58, 138, 0.5));
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+            max-width: 85%;
+            transition: transform 0.5s ease;
+        }
+
+        .slide:hover .caption {
+            transform: translateY(-10px);
+        }
+
+        /* Main Content Styles */
+        .wholepage {
+            background: #ffffff;
+            border-radius: 25px;
+            margin: 3.5rem auto;
+            max-width: 1400px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+        }
+
+        main {
+            padding: 3.5rem;
+        }
+
+        section {
+            margin-bottom: 4.5rem;
+        }
+
+        h2 {
+            color: #2a1b3d;
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            width: 100px;
+            height: 6px;
+            background: linear-gradient(90deg, #1e3a8a, #facc15);
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            border-radius: 6px;
+        }
+
+        /* Services Section */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, #f9fafb, #e6f4fa);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card i {
+            font-size: 4rem;
+            color: #1e3a8a;
+            margin-bottom: 1.5rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .service-card:hover i {
+            color: #facc15;
+            transform: scale(1.1);
+        }
+
+        .service-card h3 {
+            color: #2a1b3d;
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .service-card p {
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section */
+        #contact-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(145deg, #f9fafb, #e6f4fa);
+            border-radius: 20px;
+            padding: 3.5rem;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 3.5rem;
+        }
+
+        #contact h2 {
+            margin-bottom: 1.8rem;
+        }
+
+        #contact p a {
+            color: #1e3a8a;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        #contact p a:hover {
+            color: #facc15;
+        }
+
+        .social-links {
+            text-align: center;
+        }
+
+        .social-links a {
+            color: #1e3a8a;
+            font-size: 1.4rem;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #facc15;
+            transform: translateX(8px);
+        }
+
+        .social-links .emoji {
+            font-size: 1.8rem;
+        }
+
+.cta-button {
+    background: linear-gradient(90deg,  #2a4564, #2d679e);
+    color: white;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    text-align: center;
+    display: block;
+    width: fit-content;
+    margin: 2rem auto;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+        /* Footer Styles */
+         
+        footer {
+   background-color: #133758;
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+footer ul {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+footer ul li {
+    display: inline-block;
+    margin: 0 15px;
+}
+
+footer ul li a {
+    color: #FFCA2C;
+    text-decoration: none;
+}
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 1.8rem;
+            }
+
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+
+            #contact-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 2.5rem;
+            }
+
+            .slider {
+                height: 400px;
+            }
+
+            header h1 {
+                font-size: 2.2rem;
+            }
+            .login-btn {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.9rem 2.2rem;
+    background: linear-gradient(90deg, #1e3a8a, #facc15);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(30,58,138,0.12);
+    transition: background 0.3s, transform 0.2s;
+}
+.login-btn:hover {
+    background: linear-gradient(90deg, #facc15, #1e3a8a);
+    color: #133758;
+    transform: translateY(-3px) scale(1.04);
+}
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1>ACADEMIC PROGRESS TRACKER</h1>
+        <nav>
+            <ul>
+                <li><a href="{{url_for('home_page')}}">Home</a></li>
+                <li><a href="{{url_for('about_page')}}">About Us</a></li>
+                <li><a href="{{url_for('feature_page')}}">Features</a></li>
+                <li><a href="{{url_for('forms')}}">Progress Tracker</a></li>
+                <li><a href="{{url_for('contact_page')}}">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Section -->
+    <div class="wholepage">
+        <main>
+            <div class="slider" aria-label="Academic Progress Tracker Images">
+                <div class="slides">
+                    <div class="slide active" style="background-image: url('https://media.istockphoto.com/photos/elearning-education-concept-learning-online-picture-id1290864946?b=1&k=20&m=1290864946&s=170667a&w=0&h=zZq7rG5McSptSIpEm9f8iTGd3Mrdkcslakr91T7qTYM=');" aria-hidden="false">
+                        <div class="caption">Empower Your Academic Vision</div>
+                    </div>
+                    <div class="slide" style="background-image: url('https://t4.ftcdn.net/jpg/03/23/90/01/360_F_323900197_YRq2Lfh3LMToFyy6X2Ay6jZEN1F7Eczd.jpg');" aria-hidden="true">
+                        <div class="caption">Track Tests, Projects & Grades</div>
+                    </div>
+                    <div class="slide" style="background-image: url('https://media.istockphoto.com/id/1721718091/photo/an-arrow-pointing-upwards-mirroring-the-upward-trajectory-of-a-line-graph-symbolizes-the.jpg?s=612x612&w=0&k=20&c=-WZS1aCOzfJI-1JGN3bgSlThTQZFjBNn0kECa5YFavA=');" aria-hidden="true">
+                        <div class="caption">Stay Organized & Ahead</div>
+                    </div>
+                    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8ZWR1Y2F0aW9uJTIwYmFja2dyb3VuZHxlbnwwfHwwfHx8MA%3D%3D');" aria-hidden="true">
+                        <div class="caption">Visualize Your Progress</div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                const slides = document.querySelectorAll('.slide');
+                let currentIndex = 0;
+                const totalSlides = slides.length;
+
+                function showNextSlide() {
+                    slides[currentIndex].classList.remove('active');
+                    slides[currentIndex].setAttribute('aria-hidden', 'true');
+                    currentIndex = (currentIndex + 1) % totalSlides;
+                    slides[currentIndex].classList.add('active');
+                    slides[currentIndex].setAttribute('aria-hidden', 'false');
+                }
+
+                setInterval(showNextSlide, 3000);
+            </script>
+
+            <section id="home">
+                <h2>Home</h2>
+                <p>Welcome to the Academic Progress Tracker, <b>"STAY ORGANIZED, STAY AHEAD - TRACK EVERY STEP OF YOUR ACADEMIC GROWTH"</b>.</p>
+            </section>
+            <section id="about">
+                <h2>About Us</h2>
+                <p>We are a team passionate about empowering students through smarter tracking. Our platform makes it easy to monitor academic performance, grades, set goals, and stay organized throughout your educational journey.</p>
+            </section>
+            <section id="services">
+                <h2>Our Services</h2>
+                <div class="services-container">
+                    <div class="service-card">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Submit Academic Record</h3>
+                        <p>Keep your progress up to date by submitting your latest academic records. Whether it's grades, assignments, test scores, or course completions, uploading your data helps you stay on track.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>View Personal Progress</h3>
+                        <p>Stay informed with real-time insights into your performance. Monitor your progress toward academic goals, deadlines, and areas for improvement.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3>Faculty View</h3>
+                        <p>Empowering educators with real-time insights to support student success. View academic progress for individual students or entire classes.</p>
+                    </div>
+                </div>
+              <div style="display: flex; justify-content: center; margin-top: 2rem;">              
+                 <a href="{{url_for('academic_login')}}" class="cta-button main-cta">Register as student</a>
+</div>
+            </section>
+            <section id="contact-card">
+                <section id="contact">
+                    <h2>Contact Us</h2>
+                    <p>Email: <a href="trackmyscore2@gmail.com">trackmyscore2@gmail.com</a></p>
+                    <p>Phone: <a href="tel:+1234567890">+1 (234) 567-890</a></p>
+                </section>
+                <div style="margin: 0 auto;">
+                    <h2>Get in Touch</h2>
+                    <div class="social-links">
+                        <p><a href="https://twitter.com/example" target="_blank"><span class="emoji">🐦</span> Twitter</a></p>
+                        <p><a href="https://linkedin.com/company/example" target="_blank"><span class="emoji">💼</span> LinkedIn</a></p>
+                        <p><a href="https://instagram.com/example" target="_blank"><span class="emoji">📸</span> Instagram</a></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Academic Progress Tracker.</p>
+            <ul>
+                <li><a href="Privacy-Policy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms of Service</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

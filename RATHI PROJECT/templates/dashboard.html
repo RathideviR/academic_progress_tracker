@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        header {
+            background-color: #133758;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        header h1 { margin-bottom: 1rem; }
+        nav ul {
+            list-style: none;
+            display:flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover { color: #3498db; }
+
+        footer {
+            background-color: #133758;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        footer ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        footer ul li {
+            display: inline-block;
+            margin: 0 15px;
+        }
+        footer ul li a {
+            color: #FFCA2C;
+            text-decoration: none;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 2rem;
+            font-family: Arial, sans-serif;
+            color: #133758;
+        }
+
+        table {
+            width: 80%;
+            margin: 2rem auto;
+            border-collapse: collapse;
+            background-color: #f9f9f9;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #133758;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .profile-container {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.profile-table {
+    width: 50%;
+    margin: auto;
+    border-collapse: collapse;
+    background-color: #f9f9f9;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+.profile-table th {
+    background-color: #133758;
+    color: white;
+    text-align: left;
+    padding: 1rem;
+}
+
+.profile-table td {
+    padding: 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.profile-table tr:hover {
+    background-color: #f1f1f1;
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ACADEMIC PROGRESS TRACKER</h1>
+        <nav>
+            <ul>
+                <li><a href="{{url_for('home_page')}}">Home</a></li>
+                <li><a href="{{url_for('about_page')}}">About us</a></li>
+                <li><a href="{{url_for('feature_page')}}">features</a></li>
+                <li><a href="{{url_for('forms')}}">Progress tracker</a></li>
+                <li><a href="{{url_for('contact_page')}}">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <h2>Subject-wise Progress</h2>
+    <canvas id="progressChart" width="600" height="300"></canvas>
+
+    <!-- Table to show data below the chart -->
+    <table id="progressTable">
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Score</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- JavaScript will populate this -->
+        </tbody>
+    </table>
+
+    <script>
+        async function fetchProgressData() {
+            const res = await fetch('/api/progress-data');
+            const data = await res.json();
+
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+
+            // Render Chart
+            const ctx = document.getElementById('progressChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Score',
+                        data: data.data,
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1,
+                        barThickness: 70  
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+
+            // Populate Table
+            const tbody = document.querySelector('#progressTable tbody');
+            data.labels.forEach((subject, index) => {
+                const score = data.data[index];
+                let grade = '';
+                if (score >= 90) grade = 'A+';
+                else if (score >= 80) grade = 'A';
+                else if (score >= 70) grade = 'B';
+                else if (score >= 60) grade = 'C';
+                else if (score >= 50) grade = 'D';
+                else grade = 'F';
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${subject}</td>
+                    <td>${score}</td>
+                    <td>${grade}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        fetchProgressData();
+    </script>
+
+
+    {% if user_details %}
+<hr>
+<div class="profile-container">
+  <h3>Your Profile Details</h3>
+  <table class="profile-table">
+    <tr>
+      <th>Field</th>
+      <th>Value</th>
+    </tr>
+    <tr><td>Student ID</td><td>{{ user_details.student_id }}</td></tr>
+    <tr><td>Full Name</td><td>{{ user_details.full_name }}</td></tr>
+    <tr><td>Email</td><td>{{ user_details.email }}</td></tr>
+    <tr><td>Course</td><td>{{ user_details.course }}</td></tr>
+    <tr><td>Phone</td><td>{{ user_details.phone }}</td></tr>
+  </table>
+</div>
+{% endif %}
+
+    <footer>
+        <p>© 2025 Academic Progress Tracker. All rights reserved.</p>
+        <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+        </ul>
+    </footer>
+</body>
+</html>

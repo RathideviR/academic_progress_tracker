@@ -1,0 +1,105 @@
+
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url(/static/photo-1514810771018-276192729582.jpg);
+      background-repeat: no-repeat;
+      opacity: 1;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    header {
+    background:linear-gradient(#2c3e50,rgb(83, 130, 151)) ;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+header h1 {
+    margin-bottom: 1rem;
+}
+
+nav ul {
+    list-style: none;
+    display:flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #3498db;
+}
+
+
+    .login-box {
+      justify-content: center;
+      
+      background: #fff;
+      padding: 30px;
+      margin-top: 100px;     
+       border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+         opacity: 0.8;
+    }
+
+    .login-box h2 {
+      
+      margin-bottom: 20px;
+      color: #004080;
+    }
+
+    .login-box label {
+      display: block;
+      margin-top: 10px;
+      color: #333;
+    }
+    .login-box input[type="email"],
+    .login-box input[type="text"],
+    .login-box input[type="password"] {
+      width: 90%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .login-box input[type="submit"] {
+      width: 30%;
+      margin-top: 20px;
+      padding: 12px;
+      background-color: #004080;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .login-box input[type="submit"]:hover {
+      background-color: #003060;
+    }
+
+    .login-box .footer {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .login-box .footer a {
+      color: #004080;
+      text-decoration: none;
+    }
+
+    .login-box .footer a:hover {
+      text-decoration: underline;
+    }
+    

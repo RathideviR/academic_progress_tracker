@@ -1,0 +1,101 @@
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('../istockphoto-1279502184-612x612.jpg') no-repeat center center fixed ;
+      background-size: cover;
+      background-size: 100vw 100vh;
+      background-position: center;
+      background-repeat: no-repeat;
+
+
+    }
+
+    .form-container {
+      max-width: 650px;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(8px);
+      opacity: 0.9;
+    }
+
+    h2 {
+      text-align: center;
+      color: #003366;
+      margin-bottom: 30px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-top: 20px;
+      display: block;
+      color: #222;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #007BFF;
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input[type="submit"] {
+      margin-top: 25px;
+      background-color: #007BFF;
+      color: white;
+      padding: 14px;
+      width: 50%;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    input[type="reset"] {
+      margin-top: 25px;
+      background-color: #fafcff;
+      color: rgb(0, 0, 0);
+      padding: 12px;
+      width: 20%;
+      border: #222;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      font-size: 15px;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+
+    input[type="submit"]:hover {
+      background-color: #0056b3;
+    }
+
+    @media (max-width: 700px) {
+      .form-container {
+        margin: 30px 20px;
+        padding: 25px;
+      }
+    }

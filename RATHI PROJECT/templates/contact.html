@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - My Website</title>
+    <!-- Font Awesome CDN for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet"href="/static/stylecontact.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1>ACADEMIC PROGRESS TRACKER</h1>
+        <nav>
+            <ul>
+                <li><a href="{{url_for('home_page')}}">Home</a></li>
+                <li><a href="{{url_for('about_page')}}">About us</a></li>
+                <li><a href="{{url_for('feature_page')}}">features</a></li>
+                <li><a href="{{url_for('forms')}}">Progress tracker</a></li> 
+                <li><a href="{{url_for('contact_page')}}">Contact</a></li>
+    
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Section -->
+    <main>
+        <section id="contact">
+            <h2>Get in Touch</h2>
+            <div class="contact-info">
+                <p><a href="mailto:trackmyscore2@gmail.com">Email:trackmyscore2@gmail.com</a></p>
+                <p><a href="tel:+1234567890">+1 (234) 567-890</a></p>
+                <p>Address: 123 Web Street, Digital City, DC 12345</p>
+                <div class="social-links">
+                    <a href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+     <footer>
+        <div class="container">
+            <p>© 2025 Academic Progress Tracker. All rights reserved.</p>
+            <ul>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms of Service</a></li>
+            </ul>
+        </div>
+    </footer>

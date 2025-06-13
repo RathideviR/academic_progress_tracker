@@ -1,0 +1,97 @@
+body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #e2e3e6;
+      color: #333;
+      margin: 0;
+    }
+     header {
+    background-color: #133758;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+header h1 {
+    margin-bottom: 1rem;
+}
+
+nav ul {
+    list-style: none;
+    display:flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #3498db;
+}
+    
+    section {
+      background: #ffffff;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      background-image: url('/static/time.webp');
+      opacity: 0.7;
+    }
+    .feature {
+      background-color: #f9fbfc;
+      border: 1px solid #e0e6eb;
+      border-radius: 8px;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+    }
+    h2 {
+      color: #4a798b;
+      margin-bottom: 20px;
+    }
+    h3 {
+      color: #2a3d46;
+      margin-top: 0;
+    }
+    ul {
+      margin-left: 20px;
+      line-height: 1.6;
+    }
+    footer {
+  background-color: #133758;
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+footer ul {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+footer ul li {
+    display: inline-block;
+    margin: 0 15px;
+}
+
+footer ul li a {
+    color: #FFCA2C;
+    text-decoration: none;
+}
+.login-box .footer {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .login-box .footer a {
+      color: #004080;
+      text-decoration: none;
+    }
+
+    .login-box .footer a:hover {
+      text-decoration: underline;
+    }

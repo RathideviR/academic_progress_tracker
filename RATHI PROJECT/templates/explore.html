@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            float: 'float 6s ease-in-out infinite'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white p-10 rounded-3xl shadow-2xl w-full max-w-md transition-transform transform hover:scale-105 duration-300">
+    <h2 class="text-3xl font-bold text-center text-indigo-600 mb-6">📘 Student Registration</h2>
+
+ <form action="{{ url_for('register_student') }}" method="POST" class="space-y-5">
+      <!-- 1. Student ID -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Student ID</label>
+        <input type="text" name="student_id" required
+               class="mt-1 px-4 py-2 w-full border rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-400 focus:outline-none" />
+      </div>
+
+      <!-- 2. Full Name -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Full Name</label>
+        <input type="text" name="full_name" required
+               class="mt-1 px-4 py-2 w-full border rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-400 focus:outline-none" />
+      </div>
+
+      <!-- 3. Email -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Email Address</label>
+        <input type="email" name="email" required
+               class="mt-1 px-4 py-2 w-full border rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-400 focus:outline-none" />
+      </div>
+
+      <!-- 4. Course -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Course / Major</label>
+        <input type="text" name="course" required
+               class="mt-1 px-4 py-2 w-full border rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-400 focus:outline-none" />
+      </div>
+
+      <!-- 5. Phone Number -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Phone Number</label>
+        <input type="tel" name="phone" pattern="[0-9]{10}" placeholder="e.g. 9876543210" required
+               class="mt-1 px-4 py-2 w-full border rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-400 focus:outline-none" />
+      </div>
+
+      <!-- 6. Password -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Password</label>
+        <input type="password" name="password" required
+               class="mt-1 px-4 py-2 w-full border rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-400 focus:outline-none" />
+      </div>
+
+      <!-- 7. Confirm Password -->
+      
+
+      <button type="submit"
+              class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-2 rounded-lg text-lg font-semibold hover:from-indigo-600 hover:to-purple-700 transition">
+        Register
+      </button>
+    </form>
+
+    <p class="mt-6 text-sm text-center text-gray-600">
+      Already have an account?
+      <a href="{{url_for('forms')}}" class="text-indigo-500 font-medium hover:underline">Login here</a>
+    </p>
+  </div>
+
+</body>
+</html>
