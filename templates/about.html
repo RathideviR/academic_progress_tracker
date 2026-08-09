@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - Academic Progress Tracker</title>
+  <link rel="stylesheet" href="/static/styleabout.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Lora:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    body{font-family:'Arial',sans-serif;background:#f4f4f4;margin:0;}
+    header{background:#333;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;}
+    header h1{font-size:20px;letter-spacing:1px;margin:0;}
+    header nav ul{display:flex;gap:15px;list-style:none;margin:0;padding:0;}
+    header nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;background:#667eea;transition:background .3s;}
+    header nav a:hover{background:#764ba2;}
+    footer{background:#333;color:#fff;padding:16px 20px;text-align:center;}
+    footer ul{display:flex;justify-content:center;gap:12px;list-style:none;padding:0;margin:10px 0 0;}
+    footer a{color:#fff;text-decoration:none;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ACADEMIC PROGRESS TRACKER</h1>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('home_page') }}">Home</a></li>
+        <li><a href="{{ url_for('about_page') }}">About Us</a></li>
+        <li><a href="{{ url_for('feature_page') }}">Features</a></li>
+        <li><a href="{{ url_for('forms') }}">Progress Tracker</a></li>
+        <li><a href="{{ url_for('contact_page') }}">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <h2>About Us</h2>
+        <p class="subheader"><b>Empowering Academic Success Through Innovation</b></p>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <div class="container">
+        <div class="content" data-animate="fade-in">
+          <p>Welcome to <strong>Academic Progress Tracker</strong>, where education meets innovation. Since our founding in 2023, we’ve been dedicated to revolutionizing how students, educators, and institutions track and achieve academic goals.</p>
+          <p>Our mission is to make academic progress transparent, achievable, and empowering.</p>
+        </div>
+
+        <div class="stats-section" data-animate="fade-in">
+          <h3>Our Impact</h3>
+          <div class="stats-grid">
+            <div class="stat">
+              <span class="counter" data-target="10000">0</span>
+              <p>Students Empowered</p>
+            </div>
+            <div class="stat">
+              <span class="counter" data-target="500">0</span>
+              <p>Institutions Partnered</p>
+            </div>
+            <div class="stat">
+              <span class="counter" data-target="1000000">0</span>
+              <p>Goals Tracked</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-choose-us" data-animate="fade-in">
+          <h3>Why Choose Us?</h3>
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-front">
+                <i class="fas fa-paint-brush"></i>
+                <h4>Intuitive Interface</h4>
+                <p>Designed for ease of use.</p>
+              </div>
+              <div class="card-back">
+                <p>Built with accessibility in mind.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-front">
+                <i class="fas fa-chart-line"></i>
+                <h4>Powerful Analytics</h4>
+                <p>Real-time data to guide decisions.</p>
+              </div>
+              <div class="card-back">
+                <p>Customizable dashboards.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-front">
+                <i class="fas fa-mobile-alt"></i>
+                <h4>Cross-Platform Access</h4>
+                <p>Use on any device.</p>
+              </div>
+              <div class="card-back">
+                <p>Syncs progress instantly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="team" data-animate="fade-in">
+          <h3>Benefits</h3>
+          <div class="carousel">
+            <div class="carousel-track">
+              <div class="carousel-item">
+                <img src="/static/best.jpg" alt="Real-Time Progress Monitoring">
+                <h4>Real-Time Progress Monitoring</h4>
+                <p>Supports regular reflection and self-assessment.</p>
+              </div>
+              <div class="carousel-item">
+                <img src="/static/time.webp" alt="Time Management">
+                <h4>Time and Task Management</h4>
+                <p>Promotes better planning and prioritization.</p>
+              </div>
+              <div class="carousel-item">
+                <img src="/static/172.png" alt="Communication Enhancement">
+                <h4>Enhanced Communication</h4>
+                <p>Builds a collaborative learning environment.</p>
+              </div>
+            </div>
+            <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <div class="testimonials" data-animate="fade-in">
+          <h3>What Our Users Say</h3>
+          <div class="testimonial-grid">
+            <div class="testimonial">
+              <p>"This tool has transformed how I manage my classroom!"</p>
+              <p class="author">– Sarah T., High School Teacher</p>
+            </div>
+            <div class="testimonial">
+              <p>"Tracking my grades and goals has never been easier."</p>
+              <p class="author">– James R., College Student</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-section" data-animate="fade-in">
+          <h3>Frequently Asked Questions</h3>
+          <div class="faq">
+            <button class="faq-toggle">What is Academic Progress Tracker? <i class="fas fa-chevron-down"></i></button>
+            <div class="faq-content">
+              <p>A platform to track academic progress with real-time analytics and goal-setting tools.</p>
+            </div>
+          </div>
+          <div class="faq">
+            <button class="faq-toggle">How do I get started? <i class="fas fa-chevron-down"></i></button>
+            <div class="faq-content">
+              <p>Sign up on our website and create your profile in minutes!</p>
+            </div>
+          </div>
+          <div class="faq">
+            <button class="faq-toggle">Is it free to use? <i class="fas fa-chevron-down"></i></button>
+            <div class="faq-content">
+              <p>We offer a free tier with premium features available via subscription.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback-section" data-animate="fade-in">
+  <h3>Share Your Feedback</h3>
+
+  <form id="feedback-form" action="{{ url_for('submit_feedback') }}" method="POST">
+    <input type="text" id="name" name="name" placeholder="Your Name" required>
+    <input type="email" id="email" name="email" placeholder="Your Email" required>
+    <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+    <center>
+    <button type="submit">Submit Feedback</button>
+    </center>
+  </form>
+</div>
+        <a href="{{ url_for('forms') }}" class="cta-button main-cta">Start Your Academic Journey Today!</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 Academic Progress Tracker. All rights reserved.</p>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // Fade-in animation
+    const elements = document.querySelectorAll('[data-animate="fade-in"]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+        }
+      });
+    }, { threshold: 0.2 });
+    elements.forEach(el => observer.observe(el));
+
+    // Stats counter
+    const counters = document.querySelectorAll('.counter');
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          const target = +counter.getAttribute('data-target');
+          let count = 0;
+          const speed = target / 100;
+          const updateCounter = () => {
+            if (count < target) {
+              count += speed;
+              counter.textContent = Math.floor(count).toLocaleString();
+              setTimeout(updateCounter, 20);
+            } else {
+              counter.textContent = target.toLocaleString();
+            }
+          };
+          updateCounter();
+          countObserver.unobserve(counter);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(counter => countObserver.observe(counter));
+
+    // Carousel
+    const track = document.querySelector('.carousel-track');
+    const items = document.querySelectorAll('.carousel-item');
+    const prevBtn = document.querySelector('.prev');
+    const nextBtn = document.querySelector('.next');
+    let currentIndex = 0;
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % items.length;
+      updateCarousel();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + items.length) % items.length;
+      updateCarousel();
+    });
+
+    // FAQ toggle
+    const faqToggles = document.querySelectorAll('.faq-toggle');
+    faqToggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const content = toggle.nextElementSibling;
+        content.style.display = content.style.display === 'block' ? 'none' : 'block';
+        toggle.querySelector('i').classList.toggle('fa-chevron-down');
+        toggle.querySelector('i').classList.toggle('fa-chevron-up');
+      });
+    });
+  </script>
+</body>
+</html>

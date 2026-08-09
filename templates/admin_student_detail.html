@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Detail</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Arial',sans-serif; background:#f4f4f4; }
+        .navbar { background:#333; color:#fff; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; }
+        .navbar a { color:#fff; text-decoration:none; margin-left:12px; padding:8px 14px; background:#667eea; border-radius:6px; }
+        .navbar a:hover { background:#764ba2; }
+        .container { max-width:900px; margin:20px auto; padding:24px; background:#fff; border-radius:10px; box-shadow:0 5px 18px rgba(0,0,0,0.08); }
+        table { width:100%; border-collapse:collapse; margin-bottom:18px; }
+        th, td { padding:12px 10px; border-bottom:1px solid #eee; text-align:left; }
+        th { background:#667eea; color:#fff; }
+        .actions { margin:20px 0; }
+        a.button { display:inline-block; padding:10px 14px; background:#667eea; color:#fff; border-radius:6px; text-decoration:none; }
+        a.button.secondary { background:#6c757d; margin-left:8px; }
+        h2, h3 { color:#333; margin-bottom:14px; }
+        p { color:#555; }
+        footer { margin-top:20px; background:#333; color:#fff; text-align:center; padding:16px; border-radius:0 0 10px 10px; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div><strong>Admin Student Detail</strong></div>
+        <div>
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('admin_add_marks') }}">Add Marks</a>
+            <a href="{{ url_for('admin_manage_subjects') }}">Manage Subjects</a>
+            <a href="{{ url_for('admin_logout') }}">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+    <h2>Student Marks: {{ student_email }}</h2>
+    <div class="actions">
+        <a class="button" href="{{ url_for('download_marks', student_email=student_email) }}">Download PDF</a>
+        <a class="button" style="background:#6c757d;margin-left:8px" href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+    </div>
+
+    {% if student %}
+    <h3 style="margin-top:20px">Student Details</h3>
+    <table>
+        <tr><th>Student ID</th><td>{{ student.student_id }}</td></tr>
+        <tr><th>Full Name</th><td>{{ student.full_name }}</td></tr>
+        <tr><th>Email</th><td>{{ student.email }}</td></tr>
+        <tr><th>Phone</th><td>{{ student.phone }}</td></tr>
+        <tr><th>Department</th><td>{{ student.department_name or 'N/A' }}</td></tr>
+        <tr><th>Year</th><td>{{ student.year or 'N/A' }}</td></tr>
+        <tr><th>Rank in Department</th><td>{{ rank or 'N/A' }}</td></tr>
+    </table>
+    {% endif %}
+
+    {% if marks %}
+    <h3 style="margin-top:20px">Subject-wise Marks</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Score</th>
+                <th>Grade</th>
+                <th>Semester</th>
+                <th>Activity</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in marks %}
+            <tr>
+                <td>{{ m.subject }}</td>
+                <td>{{ m.score }}/100</td>
+                <td>{{ m.grade }}</td>
+                <td>{{ m.semester }}</td>
+                <td>{{ m.activity_type or m.details or 'N/A' }}</td>
+                <td>{{ m.date_added }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 style="margin-top:16px">Summary</h3>
+    <table>
+        <tr><th>Subjects Count</th><td>{{ totals.count }}</td></tr>
+        <tr><th>Total Score</th><td>{{ totals.total_score }}</td></tr>
+        <tr><th>Average Score</th><td>{{ "%.2f"|format(average) }}/100</td></tr>
+        <tr><th>CGPA</th><td>{{ "%.2f"|format(cgpa) }}</td></tr>
+    </table>
+    {% else %}
+    <p>No marks found for this student.</p>
+    {% endif %}
+
+</div>
+    <footer>
+        <p>&copy; 2024 Academic Progress Tracker - Admin Panel. All rights reserved.</p>
+    </footer>
+</body>
+</html>

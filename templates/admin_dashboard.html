@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .navbar {
+            background: #333;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .navbar h2 {
+            margin: 0;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 15px;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            background: #667eea;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .navbar a:hover {
+            background: #764ba2;
+        }
+        .logout-btn {
+            background: #ff6b6b !important;
+        }
+        .logout-btn:hover {
+            background: #ee5a52 !important;
+        }
+        .container {
+            flex: 1;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+        h3 {
+            margin-top: 30px;
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 22px;
+        }
+        .alert {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {
+            background: #f9f9f9;
+        }
+        .filter-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            align-items: center;
+        }
+        .filter-panel input,
+        .filter-panel select {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            width: 220px;
+        }
+        .filter-panel input {
+            flex: 1 1 240px;
+        }
+        .filter-panel select {
+            width: auto;
+        }
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h2>👨‍💼 Admin Dashboard</h2>
+        <div class="navbar-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('admin_manage_subjects') }}">⚙️ Manage Subjects</a>
+            <a href="{{ url_for('admin_add_marks') }}">➕ Add Marks</a>
+            <a href="{{ url_for('admin_logout') }}" class="logout-btn">Logout</a>
+    
+        </div>
+    </div>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h3>🏆 Top Department Rankings</h3>
+        <div class="filter-panel" style="margin-bottom:20px;">
+            <select id="rankDepartmentFilter" onchange="filterRankGroups()" style="padding:10px 12px;border:1px solid #ddd;border-radius:6px;">
+                <option value="">All Departments</option>
+                {% set seen_departments = [] %}
+                {% for group in rank_groups %}
+                    {% if group.department not in seen_departments %}
+                        <option value="{{ group.department }}">{{ group.department }}</option>
+                        {% set _ = seen_departments.append(group.department) %}
+                    {% endif %}
+                {% endfor %}
+            </select>
+            <select id="rankYearFilter" onchange="filterRankGroups()" style="padding:10px 12px;border:1px solid #ddd;border-radius:6px;">
+                <option value="">All Years</option>
+                {% set seen_years = [] %}
+                {% for group in rank_groups %}
+                    {% if group.year not in seen_years and group.year %}
+                        <option value="{{ group.year }}">Year {{ group.year }}</option>
+                        {% set _ = seen_years.append(group.year) %}
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+        {% if rank_groups %}
+            {% for group in rank_groups %}
+                <div class="rank-group" data-department="{{ group.department or '' }}" data-year="{{ group.year or '' }}">
+                    <div style="margin-top:20px; font-weight:bold; color:#333;">{{ group.department }} - Year {{ group.year or 'N/A' }}</div>
+                    <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Student ID</th>
+                            <th>Student Email</th>
+                            <th>Student Name</th>
+                            <th>Average Score</th>
+                            <th>Total Marks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in group.students %}
+                        <tr>
+                            <td><strong>{{ loop.index }}</strong></td>
+                            <td>{{ student.student_id }}</td>
+                            <td>{{ student.student_email }}</td>
+                            <td>{{ student.full_name }}</td>
+                            <td><strong>{{ "%.2f"|format(student.avg_score or 0) }}/100</strong></td>
+                            <td>{{ student.total_marks }}</td>
+                            <td><a href="{{ url_for('admin_view_student', student_email=student.student_email) }}">View</a> | <a href="{{ url_for('download_marks', student_email=student.student_email) }}">Download</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                </div>
+            {% endfor %}
+        {% else %}
+        <div class="alert alert-error">📭 No marks added yet. Start by <a href="{{ url_for('admin_add_marks') }}" style="color: #721c24; text-decoration: underline;">adding marks</a> for students.</div>
+        {% endif %}
+
+        <h3>👥 All Registered Students</h3>
+        {% if students %}
+        <div class="filter-panel">
+            <input id="studentSearchInput" type="text" placeholder="Search by name, ID, email or course" oninput="filterAdminStudents()">
+            <select id="studentDepartmentFilter" onchange="filterAdminStudents()">
+                <option value="">All Departments</option>
+                {% set department_names = [] %}
+                {% for student in students %}
+                    {% if student.department_name and student.department_name not in department_names %}
+                        <option value="{{ student.department_name }}">{{ student.department_name }}</option>
+                        {% set _ = department_names.append(student.department_name) %}
+                    {% endif %}
+                {% endfor %}
+            </select>
+            <select id="studentYearFilter" onchange="filterAdminStudents()">
+                <option value="">All Years</option>
+                <option value="1">Year 1</option>
+                <option value="2">Year 2</option>
+                <option value="3">Year 3</option>
+            </select>
+        </div>
+        <table id="registeredStudentsTable">
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr data-department="{{ student.department_name or '' }}" data-year="{{ student.year }}">
+                    <td><strong>{{ student.student_id }}</strong></td>
+                    <td>{{ student.full_name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.course }}</td>
+                    <td>{{ student.department_name or 'N/A' }}</td>
+                    <td>Year {{ student.year }}</td>
+                    <td>
+                        <a href="{{ url_for('admin_view_student', student_email=student.email) }}">View</a>
+                        &nbsp;|&nbsp;
+                        <a href="{{ url_for('download_marks', student_email=student.email) }}">Download</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="alert alert-error">📭 No students registered yet.</div>
+        {% endif %}
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Academic Progress Tracker - Admin Panel. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function filterAdminStudents() {
+            const searchValue = document.getElementById('studentSearchInput').value.toLowerCase();
+            const departmentValue = document.getElementById('studentDepartmentFilter').value.toLowerCase();
+            const yearValue = document.getElementById('studentYearFilter').value;
+            const rows = document.querySelectorAll('#registeredStudentsTable tbody tr');
+
+            rows.forEach(row => {
+                const studentId = row.cells[0].textContent.toLowerCase();
+                const fullName = row.cells[1].textContent.toLowerCase();
+                const email = row.cells[2].textContent.toLowerCase();
+                const course = row.cells[3].textContent.toLowerCase();
+                const department = (row.dataset.department || '').toLowerCase();
+                const year = row.dataset.year || '';
+
+                const matchesSearch = searchValue === '' || studentId.includes(searchValue) || fullName.includes(searchValue) || email.includes(searchValue) || course.includes(searchValue);
+                const matchesDepartment = departmentValue === '' || department === departmentValue;
+                const matchesYear = yearValue === '' || year === yearValue;
+
+                row.style.display = matchesSearch && matchesDepartment && matchesYear ? '' : 'none';
+            });
+        }
+
+        function filterRankGroups() {
+            const departmentValue = document.getElementById('rankDepartmentFilter').value.toLowerCase();
+            const yearValue = document.getElementById('rankYearFilter').value;
+            const groups = document.querySelectorAll('.rank-group');
+
+            groups.forEach(group => {
+                const department = (group.dataset.department || '').toLowerCase();
+                const year = group.dataset.year || '';
+                const matchesDepartment = departmentValue === '' || department === departmentValue;
+                const matchesYear = yearValue === '' || year === yearValue;
+                group.style.display = matchesDepartment && matchesYear ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

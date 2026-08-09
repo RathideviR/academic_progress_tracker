@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Academic Progress Tracker</title>
+  <link rel="stylesheet" href="/static/stylefeatures.css">
+  <style>
+    body{font-family:'Arial',sans-serif;background:#f4f4f4;margin:0;}
+    header{background:#333;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;}
+    header h1{font-size:20px;letter-spacing:1px;margin:0;}
+    header nav ul{display:flex;gap:15px;list-style:none;margin:0;padding:0;}
+    header nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;background:#667eea;transition:background .3s;}
+    header nav a:hover{background:#764ba2;}
+    footer{background:#333;color:#fff;padding:16px 20px;text-align:center;}
+    footer ul{display:flex;justify-content:center;gap:12px;list-style:none;padding:0;margin:10px 0 0;}
+    footer a{color:#fff;text-decoration:none;}
+  </style>
+</head>
+<body>
+
+  <header>
+        <h1>ACADEMIC PROGRESS TRACKER</h1>
+        <nav>
+            <ul>
+                <li><a href="{{url_for('home_page')}}">Home</a></li>
+                <li><a href="{{url_for('about_page')}}">About us</a></li>
+                <li><a href="{{url_for('feature_page')}}">features</a></li>
+                <li><a href="{{url_for('forms')}}">Progress tracker</a></li>
+                  <li><a href="{{url_for('contact_page')}}">Contact</a></li>
+    
+            </ul>
+        </nav>
+    </header>
+
+  <section>
+    <h2 style="color: aliceblue;">🔑 KEY FEATURES</h2>
+
+    <div class="feature">
+      <h3>1. User Authentication</h3>
+      <ul>
+        <li>Secure login and registration</li>
+        <li>Role-based access (Student, Teacher, Admin)</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h3>2. Student Profile Management</h3>
+      <ul>
+        <li>View and edit personal details</li>
+        <li>Academic year, enrolled courses, GPA overview</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h3>3. Course and Subject Tracking</h3>
+      <ul>
+        <li>View all enrolled and completed subjects</li>
+        <li>Status indicators (Ongoing, Completed, Dropped)</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h3>4. Grades and Performance Dashboard</h3>
+      <ul>
+        <li>GPA calculator and semester breakdown</li>
+        <li>Graphs and charts for performance trends</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h3>5. Goal Setting and Monitoring</h3>
+      <ul>
+        <li>Set GPA or subject-specific goals</li>
+        <li>Progress bars, achievement tracking</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h3>6. Attendance Tracking</h3>
+      <ul>
+        <li>Real-time attendance updates</li>
+        <li>Threshold alerts for low attendance</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h3>7. Assignment & Exam Tracking</h3>
+      <ul>
+        <li>Upcoming assignment deadlines and exam dates</li>
+        <li>Submission status and grades</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h3>8. Notifications and Alerts</h3>
+      <ul>
+        <li>Reminders for deadlines and exams</li>
+        <li>System alerts for grades or progress drops</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h3>9. Calendar Integration</h3>
+      <ul>
+        <li>Visual calendar of exams, assignments, events</li>
+        <li>Sync with personal calendars (Google, iCal)</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h3>10. Feedback and Communication Tools</h3>
+      <ul>
+        <li>Teacher feedback on performance and assignments</li>
+        <li>Messaging system for student-teacher communication</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h3>11. Resource Library</h3>
+      <ul>
+        <li>Access study materials, past papers, and guides</li>
+        <li>Upload/download course resources</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h3>12. Mobile Friendly</h3>
+      <ul>
+        <li>Responsive design for phones and tablets</li>
+        <li>Optimized layout for different screen sizes</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+        <div class="container">
+            <p>© 2025 Academic Progress Tracker. All rights reserved.</p>
+            <ul>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms of Service</a></li>
+            </ul>
+        </div>
+    </footer>
+
+</body>
+</html>
